@@ -1,25 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RespawnManager : MonoBehaviour
+public class RespawnManager : Singleton<RespawnManager>
 {
-    [SerializeField] private static RespawnManager instance;
-    public static RespawnManager Instance => instance;
 
     [SerializeField] private PlayerController player;
     [SerializeField] private List<Transform> respawnPoints;
     [SerializeField] private int currentRespawn;
-
-    void Awake()
-    {
-        if(instance != null)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        instance = this;
-    }
 
     public void Respawn()
     {
