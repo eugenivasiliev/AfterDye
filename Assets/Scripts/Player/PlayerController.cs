@@ -46,14 +46,6 @@ public class PlayerController : MonoBehaviour, IColourable
 
     void Update()
     {
-        if(combat.isDead)
-        {
-        #if UNITY_EDITOR
-            EditorApplication.ExitPlaymode();
-        #endif
-            Application.Quit();
-        }
-
         if(isMovingHorizontal) Move();
 
         rb.linearVelocity = 
