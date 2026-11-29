@@ -4,7 +4,7 @@ public class ParabolicProjectile : Projectile
 {
     [SerializeField] protected float launchForce;
     [SerializeField] protected Rigidbody2D rb;
-    [SerializeField] protected GameObject explosion;
+    [SerializeField] protected GameObject explosionPrefab;
 
     public override void Shoot() => rb.AddForce(launchForce * direction);
 
@@ -16,7 +16,10 @@ public class ParabolicProjectile : Projectile
 
     private void Explode()
     {
-        Instantiate(explosion, this.transform.position, Quaternion.identity);
+        Explosion explosion = Instantiate(explosionPrefab, this.transform.position, Quaternion.identity).GetComponent<Explosion>();
+        explosion.Combat.Team = Team;
+        (this as IColourable).GetCurrentColourIndex(out int colourIndex);
+        (explosion as IColourable).SetColour(colourIndex);
         Destroy(gameObject);
     }
 }

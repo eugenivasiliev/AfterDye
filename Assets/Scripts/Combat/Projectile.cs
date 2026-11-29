@@ -6,6 +6,7 @@ public abstract class Projectile : MonoBehaviour, IColourable
     public Renderer Renderer => sr;
     [SerializeField] protected int damage;
     [SerializeField] protected CombatController.TeamType team;
+    public CombatController.TeamType Team { get => team; set => team = value; }
     protected Vector2 direction;
     public Vector2 Direction { get => direction; set => direction = value; }
 

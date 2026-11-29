@@ -10,7 +10,7 @@ public class CombatController : MonoBehaviour
     }
 
     [SerializeField] private TeamType team;
-    public TeamType Team => team;
+    public TeamType Team { get => team; set => team = value; }
     [SerializeField] private int health;
     public int Health => health;
     [SerializeField] private int maxHealth;
@@ -26,6 +26,11 @@ public class CombatController : MonoBehaviour
     }
 
     public void Damage(int amount) => Damage(amount, out _);
+
+    public void Kill() {
+        health = 0;
+        OnDeath.Invoke();
+    }
 
     public void Heal(int amount) => health = Mathf.Min(health + amount, maxHealth);
     public void FullHeal() => health = maxHealth;

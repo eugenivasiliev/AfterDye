@@ -53,7 +53,7 @@ MonoBehaviour:
   team: 0
   launchForce: 300
   rb: {fileID: 4420693914480770131}
-  explosion: {fileID: 6780461709155875975, guid: 83ff010d952d412a09424c7314fd674f, type: 3}
+  explosionPrefab: {fileID: 6780461709155875975, guid: 83ff010d952d412a09424c7314fd674f, type: 3}
 --- !u!212 &2492661082597209481
 SpriteRenderer:
   m_ObjectHideFlags: 0

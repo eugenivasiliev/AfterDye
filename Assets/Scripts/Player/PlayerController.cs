@@ -46,14 +46,6 @@ public class PlayerController : MonoBehaviour, IColourable
 
     void Update()
     {
-        if(combat.isDead)
-        {
-        #if UNITY_EDITOR
-            EditorApplication.ExitPlaymode();
-        #endif
-            Application.Quit();
-        }
-
         if(isMovingHorizontal) Move();
 
         rb.linearVelocity = 
@@ -75,7 +67,7 @@ public class PlayerController : MonoBehaviour, IColourable
 
         if(horizontalMoveDir != 0) {
             Vector2 scale = transform.localScale;
-            scale.x = horizontalMoveDir * Mathf.Abs(scale.x);
+            scale.x = -horizontalMoveDir * Mathf.Abs(scale.x);
             transform.localScale = scale;
         }
 
@@ -91,7 +83,7 @@ public class PlayerController : MonoBehaviour, IColourable
     private void Attack()
     {
         GameObject instance = Instantiate(projectile, this.transform.position, Quaternion.identity);
-        instance.GetComponent<Projectile>().Direction = Vector2.up + Mathf.Sign(transform.localScale.x) * Vector2.right;
+        instance.GetComponent<Projectile>().Direction = Vector2.up - Mathf.Sign(transform.localScale.x) * Vector2.right;
         instance.GetComponent<Projectile>().Shoot();
     }
 }

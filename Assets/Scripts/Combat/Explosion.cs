@@ -5,6 +5,7 @@ public class Explosion : MonoBehaviour, IColourable
 {
     [SerializeField] private TweenV2 scaleTween;
     [SerializeField] private CombatController combat;
+    public CombatController Combat { get => combat; set => combat = value; }
     [SerializeField] private int damage;
     [SerializeField] private SpriteRenderer sr;
 
@@ -26,7 +27,10 @@ public class Explosion : MonoBehaviour, IColourable
         if(collision.TryGetComponent<CombatController>(out CombatController combat)
             && combat.Team != this.combat.Team)
         {
-            combat.Damage(damage);
+            if(IColourable.CompareColour(collision.gameObject, this.gameObject) == -1)
+                combat.Kill();
+            else 
+                combat.Damage(damage);
         }
     }
 }
