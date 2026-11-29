@@ -1,15 +1,21 @@
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour, IColourable
 {
     private InputSystem_Actions input;
 
+    [Header("External")]
+    [SerializeField] private GameObject projectile;
+
     [Header("Local")]
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private CircleCollider2D groundCheckCollider;
     [SerializeField] private SpriteRenderer sr;
     public Renderer Renderer => sr;
+    [SerializeField] private CombatController combat;
+    public CombatController Combat => combat;
 
     [Header("Variables")]
     [SerializeField] private AnimationCurve horizontalMoveForce;
@@ -35,10 +41,19 @@ public class PlayerController : MonoBehaviour, IColourable
         input.Enable();
 
         input.Player.Jump.performed += (ctx) => Jump();
+        input.Player.Attack.performed += (ctx) => Attack();
     }
 
     void Update()
     {
+        if(combat.isDead)
+        {
+        #if UNITY_EDITOR
+            EditorApplication.ExitPlaymode();
+        #endif
+            Application.Quit();
+        }
+
         if(isMovingHorizontal) Move();
 
         rb.linearVelocity = 
@@ -58,6 +73,12 @@ public class PlayerController : MonoBehaviour, IColourable
         Vector2 horizontalForce = horizontalMoveForce.Evaluate(horizontalMovementT) * horizontalMovement;
         rb.AddForce(horizontalForce);
 
+        if(horizontalMoveDir != 0) {
+            Vector2 scale = transform.localScale;
+            scale.x = horizontalMoveDir * Mathf.Abs(scale.x);
+            transform.localScale = scale;
+        }
+
         prevHorizontalMoveDir = horizontalMoveDir;
         horizontalMovementT += Time.deltaTime;
     }
@@ -67,14 +88,10 @@ public class PlayerController : MonoBehaviour, IColourable
         if(isGrounded) rb.AddForce(jumpForce.Evaluate(0.0f) * Vector2.up);
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    private void Attack()
     {
-        if(collision.gameObject.TryGetComponent<IColourable>(out IColourable colourable) 
-            && (this as IColourable).GetCurrentColourIndex(out int colourIndex)
-            && colourable.GetCurrentColourIndex(out int otherColourIndex))
-        {
-            if(colourIndex == otherColourIndex) Debug.Log("Same!");
-            if(colourIndex == -otherColourIndex) Debug.Log("Opposite!");
-        }
+        GameObject instance = Instantiate(projectile, this.transform.position, Quaternion.identity);
+        instance.GetComponent<Projectile>().Direction = Vector2.up + Mathf.Sign(transform.localScale.x) * Vector2.right;
+        instance.GetComponent<Projectile>().Shoot();
     }
 }
