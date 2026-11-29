@@ -6,6 +6,9 @@ public class PlayerController : MonoBehaviour, IColourable
 {
     private InputSystem_Actions input;
 
+    [Header("External")]
+    [SerializeField] private GameObject projectile;
+
     [Header("Local")]
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private CircleCollider2D groundCheckCollider;
@@ -38,18 +41,11 @@ public class PlayerController : MonoBehaviour, IColourable
         input.Enable();
 
         input.Player.Jump.performed += (ctx) => Jump();
+        input.Player.Attack.performed += (ctx) => Attack();
     }
 
     void Update()
     {
-        if(combat.isDead)
-        {
-        #if UNITY_EDITOR
-            EditorApplication.ExitPlaymode();
-        #endif
-            Application.Quit();
-        }
-
         if(isMovingHorizontal) Move();
 
         rb.linearVelocity = 
@@ -69,6 +65,12 @@ public class PlayerController : MonoBehaviour, IColourable
         Vector2 horizontalForce = horizontalMoveForce.Evaluate(horizontalMovementT) * horizontalMovement;
         rb.AddForce(horizontalForce);
 
+        if(horizontalMoveDir != 0) {
+            Vector2 scale = transform.localScale;
+            scale.x = -horizontalMoveDir * Mathf.Abs(scale.x);
+            transform.localScale = scale;
+        }
+
         prevHorizontalMoveDir = horizontalMoveDir;
         horizontalMovementT += Time.deltaTime;
     }
@@ -76,5 +78,12 @@ public class PlayerController : MonoBehaviour, IColourable
     private void Jump()
     {
         if(isGrounded) rb.AddForce(jumpForce.Evaluate(0.0f) * Vector2.up);
+    }
+
+    private void Attack()
+    {
+        GameObject instance = Instantiate(projectile, this.transform.position, Quaternion.identity);
+        instance.GetComponent<Projectile>().Direction = Vector2.up - Mathf.Sign(transform.localScale.x) * Vector2.right;
+        instance.GetComponent<Projectile>().Shoot();
     }
 }
