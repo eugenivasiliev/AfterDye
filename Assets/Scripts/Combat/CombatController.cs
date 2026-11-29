@@ -1,24 +1,28 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class CombatController : MonoBehaviour
 {
-    public enum Team
+    public enum TeamType
     {
         FRIENDLY,
         ENEMY
     }
 
-    [SerializeField] private Team team;
+    [SerializeField] private TeamType team;
+    public TeamType Team => team;
     [SerializeField] private int health;
     public int Health => health;
     [SerializeField] private int maxHealth;
     public int MaxHealth => maxHealth;
     public bool isDead => health <= 0;
+    [SerializeField] private UnityEvent OnDeath = new UnityEvent();
 
     public void Damage(int amount, out bool isDead)
     {
         health -= amount;
         isDead = this.isDead;
+        if(this.isDead) OnDeath.Invoke();
     }
 
     public void Damage(int amount) => Damage(amount, out _);
