@@ -18,8 +18,8 @@ public class ParabolicProjectile : Projectile
     {
         Explosion explosion = Instantiate(explosionPrefab, this.transform.position, Quaternion.identity).GetComponent<Explosion>();
         explosion.Combat.Team = Team;
-        (this as IColourable).GetCurrentColourIndex(out int colourIndex);
-        (explosion as IColourable).SetColour(colourIndex);
+        if((this as IColourable).GetCurrentColourIndex(out int colourIndex))
+            (explosion as IColourable).SetColour(colourIndex);
         Destroy(gameObject);
     }
 }
