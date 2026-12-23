@@ -50,6 +50,9 @@ MonoBehaviour:
   team: 1
   health: 100
   maxHealth: 100
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!212 &3817052392155104710
 SpriteRenderer:
   m_ObjectHideFlags: 0

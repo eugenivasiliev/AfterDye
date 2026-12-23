@@ -7,7 +7,7 @@ public class PlayerController : MonoBehaviour, IColourable
     private InputSystem_Actions input;
 
     [Header("External")]
-    [SerializeField] private GameObject projectile;
+    [SerializeField] private GameObject projectilePrefab;
 
     [Header("Local")]
     [SerializeField] private Rigidbody2D rb;
@@ -82,8 +82,14 @@ public class PlayerController : MonoBehaviour, IColourable
 
     private void Attack()
     {
-        GameObject instance = Instantiate(projectile, this.transform.position, Quaternion.identity);
-        instance.GetComponent<Projectile>().Direction = Vector2.up - Mathf.Sign(transform.localScale.x) * Vector2.right;
-        instance.GetComponent<Projectile>().Shoot();
+        GameObject instance = Instantiate(projectilePrefab, this.transform.position, Quaternion.identity);
+        Projectile projectile = instance.GetComponent<Projectile>();
+    #if UNITY_EDITOR
+        Debug.Assert(projectile != null);
+    #endif
+        projectile.Direction = Vector2.up - Mathf.Sign(transform.localScale.x) * Vector2.right;
+        if((this as IColourable).GetCurrentColourIndex(out int colourIndex))
+            (projectile as IColourable).SetColour(colourIndex);
+        projectile.Shoot();
     }
 }
