@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <remarks>
@@ -9,6 +10,14 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ColoursDB", menuName = "Scriptable Objects/ColoursDB")]
 public class ColoursDB : ScriptableObject
 {
+    public static int ColourCount = 0;
+
+    void OnValidate()
+    {
+        ColourCount = colourModes[0].Colours.Count;
+    }
+
+    #region DEPRECATED
     [Serializable]
     public struct ColourPair
     {
@@ -51,7 +60,7 @@ public class ColoursDB : ScriptableObject
     }
     public List<ColourPair> List => colours;
     public int ColourPairCount => colours.Count;
-    public int ColourCount => 2 * ColourPairCount;
+    //public int ColourCount => 2 * ColourPairCount;
 
     public bool GetColourIndex(Color colour, out int colourIndex)
     {
@@ -68,5 +77,50 @@ public class ColoursDB : ScriptableObject
             }
         }
         return false;
+    }
+
+    #endregion
+    
+    [Header("New Properties")]
+    [field: SerializeField] public List<ColourMode> colourModes { get; private set; }
+
+    [Serializable]
+    public struct ColourMode
+    {
+        public string Name;
+        public List<Colour> Colours;
+    }
+
+    [Serializable]
+    public struct Colour
+    {
+        public enum Type
+        {
+            SPRITE,
+            COLOUR
+        }
+
+        public Type type;
+        public Texture2D texture;
+        public Color colour;
+        public Texture2D GetTexture()
+        {
+            switch(type)
+            {
+                case Type.SPRITE:
+                    return this.texture;
+                case Type.COLOUR:
+                    //TODO: Make this happen on edit
+                    texture = new Texture2D(64, 64); //Pending const
+                    texture.SetPixels(0, 0, texture.width, texture.height, Enumerable.Repeat(colour, texture.width * texture.height).ToArray());
+                    texture.Apply();
+                    return texture;
+                default:
+                #if UNITY_EDITOR
+                    Debug.LogError("Colour Texture type not implemented!");
+                #endif
+                    return null;
+            }
+        }
     }
 }
