@@ -17,3 +17,13 @@ MonoBehaviour:
     opposite: {r: 0, g: 1, b: 0, a: 1}
   - colour: {r: 0, g: 0, b: 1, a: 1}
     opposite: {r: 1, g: 0.5019608, b: 0, a: 1}
+  <colourModes>k__BackingField:
+  - Name: Default
+    Colours:
+      List:
+      - type: 1
+        texture: {fileID: 0}
+        colour: {r: 1, g: 0, b: 0, a: 1}
+      - type: 0
+        texture: {fileID: -1304905567622442630, guid: beeffbd82f94ea9b995f8a3151f5348c, type: 3}
+        colour: {r: 0, g: 0, b: 0, a: 0}
