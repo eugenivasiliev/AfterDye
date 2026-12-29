@@ -169,7 +169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f886abf69131b1e388eb02ee58373e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  values:
+  <values>k__BackingField:
     index: 1
     type: 1
     sr: {fileID: 0}
@@ -1299,7 +1299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f886abf69131b1e388eb02ee58373e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  values:
+  <values>k__BackingField:
     index: 0
     type: 0
     sr: {fileID: 1856872886}

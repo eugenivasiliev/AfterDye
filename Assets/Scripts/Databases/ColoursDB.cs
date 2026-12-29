@@ -14,9 +14,10 @@ public class ColoursDB : ScriptableObject
 
     void OnValidate()
     {
-        ColourCount = colourModes[0].Colours.List.Count;
+        ColourCount = colourModes[0].Colours.Count;
     }
 
+    #region DEPRECATED
     [Serializable]
     public struct ColourPair
     {
@@ -61,9 +62,6 @@ public class ColoursDB : ScriptableObject
     public int ColourPairCount => colours.Count;
     //public int ColourCount => 2 * ColourPairCount;
 
-    [Header("New Properties")]
-    [field: SerializeField] public List<ColourMode> colourModes { get; private set; }
-
     public bool GetColourIndex(Color colour, out int colourIndex)
     {
         colourIndex = 0;
@@ -81,17 +79,16 @@ public class ColoursDB : ScriptableObject
         return false;
     }
 
+    #endregion
+    
+    [Header("New Properties")]
+    [field: SerializeField] public List<ColourMode> colourModes { get; private set; }
+
     [Serializable]
     public struct ColourMode
     {
         public string Name;
-        public Colours Colours;
-    }
-
-    [Serializable]
-    public struct Colours
-    {
-        public List<Colour> List;
+        public List<Colour> Colours;
     }
 
     [Serializable]
